@@ -1,0 +1,196 @@
+{
+  "construction": {
+    "access_recipe": "Use the keyless FDIC BankFind API. (1) Download the institution master from https://api.fdic.gov/banks/institutions?format=csv&limit=10000&offset=OFFSET, paging OFFSET by 10000 until a short page is returned; the master carries CERT, NAME, ESTYMD, INSDATE, ULTCERT, NEWCERT, BKCLASS, STALP and DENOVO. ULTCERT is the ultimate parent certificate and is not used as a successor indicator. (2) Download the twenty annual December snapshots from https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=OFFSET&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3AYYYY1231 for YYYY=1990..2009. The endpoint documents a maximum page size of 10000, so a larger limit is rejected with HTTP 400; each year must be paged with offset 0 and then 10000 (1990 needs two pages). Do not request institution-only fields such as NUMEMP or OFFDOM from the financials endpoint; those are not Call Report fields and also trigger HTTP 400. If the report-time BKCLASS, STALP and ESTYMD fields are unavailable or blank, fill them from the institutions master by CERT and use the master ESTYMD as the establishment date. (3) Download failures from https://api.fdic.gov/banks/failures?format=csv&limit=10000&fields=CERT,NAME,FAILDATE,RESTYPE. (4) For each CERT keep the earliest December report; require ESTYMD within 24 months before it, positive assets, nonmissing ASSET, EQV, NCLNLSR and ROA, BKCLASS in the allowed class set, and no NEWCERT link from another institution identifying this CERT as its successor. (5) Label 1 when a failure row with the same CERT, RESTYPE equal to FAILURE, and FAILDATE in the half-open interval after the report date through its tenth anniversary exists. Write one row per CERT.",
+    "expected_size": "Institutions endpoint: 27,838 records. Financials endpoint: 1,687,023 bank-quarter records total; 8,631 at 2007-12-31 and 15,425 at 1990-12-31. Failures endpoint: 4,117 records. Twenty annual December snapshots are roughly 200,000 bank-quarter rows before filtering; the de novo cohort should be a few thousand banks, yielding a first-release CSV of a few megabytes.",
+    "format": "CSV, one row per bank, with separate train/eval/holdout files; columns include cert, first_report_date, binary label, and the selected first-report features.",
+    "source_examples": "Financials: CERT=10002, REPDTE=20071231, ASSET=252697, EQV=10.634, NCLNLSR=2.023, ROA=0.8206, ACTIVE=1. Failures: CERT=24660, NAME='DOUGLASS NATIONAL BANK', FAILDATE='1/25/2008', RESTYPE='FAILURE'. Institutions: CERT=57488, ESTYMD='01/25/2005', BKCLASS='NM', ULTCERT='20179' (a successor certificate, so this record would be excluded by the predecessor check)."
+  },
+  "dataset_id": "fdic-de-novo-bank-failure-10y",
+  "evidence": [
+    {
+      "claim": "FDIC's Bank Failures and Assistance Data distribution is marked with the USA.gov public-domain license and unrestricted public access.",
+      "quote": "This distribution is publicly accessible. It may be copied, published, distributed, transmitted, cited, and adapted consistent with the stated license.",
+      "url": "https://catalog.data.gov/dataset/bank-failures-and-assistance-data"
+    },
+    {
+      "claim": "The distribution-level license field points to the USA.gov Public Domain label 1.0.",
+      "quote": "https://www.usa.gov/publicdomain/label/1.0/",
+      "url": "https://catalog.data.gov/dataset/bank-failures-and-assistance-data"
+    },
+    {
+      "claim": "17 U.S.C. \u00a7105(a) supplies the statutory basis for treating FDIC-authored U.S. government compilations as uncopyrightable in the United States.",
+      "quote": "Copyright protection under this title is not available for any work of the United States Government, but the United States Government is not precluded from receiving and holding copyrights transferred to it by assignment, bequest, or otherwise.",
+      "url": "https://uscode.house.gov/us/usc/t17/s105/"
+    },
+    {
+      "claim": "The U.S. government-work designation does not cover state and local government works, so third-party and subnational rights must be preserved.",
+      "quote": "The U.S. government work designation does not apply to works of state and local governments.",
+      "url": "https://www.usa.gov/government-copyright"
+    },
+    {
+      "claim": "The U.S. public-domain designation is territorial and is not a worldwide dedication.",
+      "quote": "U.S. copyright laws may not protect U.S. government works outside the country.",
+      "url": "https://www.usa.gov/government-copyright"
+    },
+    {
+      "claim": "The BankFind API is public and does not require a registered key for queries.",
+      "quote": "Users are currently not required to register and obtain a unique \u201ckey\u201d to use with every query submitted to our API.",
+      "url": "https://api.fdic.gov/banks/docs/"
+    },
+    {
+      "claim": "The financials endpoint returned 8,631 bank-quarter records for 2007-12-31, showing that annual snapshots are small enough for a modest worker.",
+      "quote": "\"total\":8631",
+      "url": "https://api.fdic.gov/banks/financials?limit=1&format=json&filters=REPDTE%3A20071231"
+    },
+    {
+      "claim": "The failures endpoint contains 4,117 failure and assistance records from 1934 onward.",
+      "quote": "\"total\":4117",
+      "url": "https://api.fdic.gov/banks/failures?limit=1&format=json"
+    },
+    {
+      "claim": "925 failures occurred in 1990-1999, providing substantial training events.",
+      "quote": "\"total\":925",
+      "url": "https://api.fdic.gov/banks/failures?limit=1&format=json&filters=FAILDATE%3A%5B1990-01-01%20TO%201999-12-31%5D"
+    },
+    {
+      "claim": "520 failures occurred in 2008-2014, providing substantial evaluation-period events.",
+      "quote": "\"total\":520",
+      "url": "https://api.fdic.gov/banks/failures?limit=1&format=json&filters=FAILDATE%3A%5B2008-01-01%20TO%202014-12-31%5D"
+    },
+    {
+      "claim": "DENOVO is a documented flag identifying a new institution rather than a recharter.",
+      "quote": "A flag used to indicate whether an institution is a new institution (not a recharter).",
+      "url": "https://api.fdic.gov/banks/docs/risview_properties.yaml"
+    },
+    {
+      "claim": "FAILDATE is the date the failed or assisted institution ceased to exist, supporting a forward-dated target.",
+      "quote": "The date that the failed / assisted institution ceased to exist as a privately held going concern.",
+      "url": "https://api.fdic.gov/banks/docs/failure_properties.yaml"
+    },
+    {
+      "claim": "The FAILED flag includes assisted mergers and payoffs, so the target must use failure records rather than this flag.",
+      "quote": "Failures include assisted mergers and payoffs.",
+      "url": "https://api.fdic.gov/banks/docs/risview_properties.yaml"
+    },
+    {
+      "claim": "FDIC states that government-created information on its site is public domain and requests acknowledgment.",
+      "quote": "Information that is created by or for the US government on this site is within the public domain.",
+      "url": "https://archive.fdic.gov/Content%20and%20Copyright"
+    },
+    {
+      "claim": "1,891 institution records have establishment dates in 1990-1999, indicating a sizable de novo candidate pool.",
+      "quote": "\"total\":1891",
+      "url": "https://api.fdic.gov/banks/institutions?limit=1&format=json&filters=ESTYMD%3A%5B1990-01-01%20TO%201999-12-31%5D"
+    }
+  ],
+  "limitations": [
+    "Left truncation: banks that fail before their first year-end Call Report are excluded, so the cohort is survivor-conditioned.",
+    "De novo identification relies on establishment date and predecessor fields; some recharters, conversions, or holding-company charters may be misclassified.",
+    "Failure is rare and the de novo subset is smaller than all FDIC failures; class imbalance and limited holdout events constrain inference.",
+    "One row per bank and no within-bank history: the model cannot use deterioration after the first report; this is deliberate to avoid cross-row leakage.",
+    "Ten-year label windows overlap calendar time across cohorts; cohorts are bank-disjoint but share macro shocks (1990s, 2008-2012), so performance is regime-dependent.",
+    "Call Report forms and accounting definitions changed over 1990-2009; not all fields are comparable across the full window.",
+    "FDIC data are current-vintage and may be revised; they do not prove what was operationally available at each historical decision instant.",
+    "The target uses only RESTYPE=FAILURE; the FAILED flag includes assisted mergers and payoffs and is not used as the label.",
+    "Only FDIC-insured banks and savings institutions are covered; credit unions, foreign bank branches, and nonbank lenders are excluded.",
+    "The data.gov designation is U.S. government public domain, not a worldwide dedication; bank names, logos, and trademarks remain third-party rights, and FDIC endorsement must not be implied.",
+    "API pagination and rate limits, plus missing early-year fields, require explicit handling; no metrics are reported here."
+  ],
+  "reason": "FDIC BankFind is a directly downloadable, keyless federal source with documented institution, Call Report and failure fields. A de novo cohort gives one independent row per bank and a forward ten-year failure label; the 1990s and 2008-2014 failure waves provide events, and the data.gov distribution is designated U.S. public domain. The main trade-offs are that the de novo subset is smaller than all FDIC failures and that banks failing before their first year-end report are excluded.",
+  "source": {
+    "attribution": "Federal Deposit Insurance Corporation (FDIC)",
+    "citation": "Federal Deposit Insurance Corporation. BankFind Suite: Bank Failures and Assistance Data. https://banks.data.fdic.gov/bankfind-suite/failures (accessed 2026-11-30).",
+    "documentation_url": "https://api.fdic.gov/banks/docs/",
+    "license": "U.S. Government public domain (USA.gov Public Domain label 1.0)",
+    "publisher": "Federal Deposit Insurance Corporation (FDIC)",
+    "redistribution": true,
+    "terms_excerpt": "This distribution is publicly accessible. It may be copied, published, distributed, transmitted, cited, and adapted consistent with the stated license.",
+    "terms_url": "https://catalog.data.gov/dataset/bank-failures-and-assistance-data",
+    "urls": [
+      "https://api.fdic.gov/banks/institutions?format=csv",
+      "https://api.fdic.gov/banks/financials?format=csv",
+      "https://api.fdic.gov/banks/failures?format=csv"
+    ]
+  },
+  "task": {
+    "decision_user": "FDIC insurance-risk analyst or state or federal bank supervisor deciding which newly chartered banks to monitor more closely.",
+    "features": [
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Total assets in thousands of dollars; size.",
+        "name": "ASSET"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Equity capital divided by total assets, in percent; leverage buffer.",
+        "name": "EQV"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Noncurrent loans and leases divided by gross loans and leases, in percent; asset-quality distress.",
+        "name": "NCLNLSR"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Net income divided by average assets, in percent; profitability.",
+        "name": "ROA"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Net income in thousands of dollars; earnings level.",
+        "name": "NETINC"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Total deposits in thousands of dollars; funding base.",
+        "name": "DEP"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Net loans and leases in thousands of dollars; lending exposure.",
+        "name": "LNLSNET"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Core deposits in thousands of dollars; funding stability.",
+        "name": "COREDEP"
+      },
+      {
+        "availability": "Known from the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "FDIC charter class code; charter and regulator type.",
+        "name": "BKCLASS"
+      },
+      {
+        "availability": "Known from the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Two-letter state of the institution headquarters; geography.",
+        "name": "STALP"
+      },
+      {
+        "availability": "Derived from the institution master ESTYMD at the first year-end Call Report, with report-time ESTYMD used only when the master value is missing; current-vintage field presence verified, historical operational availability assumed.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Age in months at first_report_date, derived from ESTYMD; replaces the raw establishment date as the concrete feature.",
+        "name": "AGE_MONTHS"
+      }
+    ],
+    "outcome_horizon": "10 years from the first year-end Call Report date.",
+    "population": "FDIC-insured domestic commercial banks and savings institutions whose earliest December Call Report in the 1990-2009 annual snapshots is between 1990-01-01 and 2009-12-31, with establishment date ESTYMD no more than 24 months before that report, positive ASSET, nonmissing ASSET, EQV, NCLNLSR and ROA, BKCLASS in N, NM, SM, SB, SI or SL, and not recorded as the successor of another institution through the NEWCERT field. ULTCERT is the ultimate parent certificate and is not a successor indicator. One row per CERT.",
+    "prediction_time": "At the first year-end Call Report date (REPDTE, December 31) after establishment; only that report's fields are used.",
+    "question": "Will a newly chartered FDIC-insured bank fail within ten years of its first year-end Call Report?",
+    "simple_references": "Majority-class (no failure); logistic regression using EQV alone; a state-and-year-only control model; persistence is degenerate because every eligible bank is open at the first report.",
+    "split_policy": "Fixed by first-report year: train 1990-1999, eval 2000-2004, holdout 2005-2009. Each bank contributes exactly one row, so no bank appears in more than one split. No embargo is needed because features come only from the first year-end report and no lag or rolling history is used; later cohorts cannot reveal an earlier cohort's target.",
+    "target": "1 if the FDIC failures data contain a record for the same CERT with RESTYPE = FAILURE and FAILDATE strictly after the first-report date and on or before its tenth anniversary; otherwise 0. Assistance transactions and mergers are not failures.",
+    "usefulness": "The label is a future FDIC failure event, not a copied field. The model must combine capital adequacy, asset quality, earnings, funding structure, size and charter type to separate new banks that fail from those that survive; a single ratio is an incomplete baseline."
+  },
+  "title": "Ten-year failure of newly chartered FDIC-insured banks from first year-end Call Report conditions",
+  "verdict": "ready"
+}

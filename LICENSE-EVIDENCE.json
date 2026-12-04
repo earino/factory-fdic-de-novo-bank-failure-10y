@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "terms_url": "https://catalog.data.gov/dataset/bank-failures-and-assistance-data",
+  "terms_sha256": "9e01dc0ba0e0bf97998ef779b592586a5c804f703aa05c2140176e42744089fd",
+  "documentation_url": "https://api.fdic.gov/banks/docs/",
+  "documentation_sha256": "6094a3a9a88abf00c49b363d08248a12af69b8c9df8585665bfdfd4b7908a39d",
+  "quoted_excerpt": "This distribution is publicly accessible. It may be copied, published, distributed, transmitted, cited, and adapted consistent with the stated license.",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

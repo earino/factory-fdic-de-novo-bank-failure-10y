@@ -1,0 +1,404 @@
+{
+  "carry_columns": [
+    "estymd"
+  ],
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv are written; no auxiliary files.",
+      "probes": [],
+      "rationale": "One row per bank; features come only from the first year-end report; labels use future failure records and no cross-row aggregates. NEWCERT links are used only to exclude successor institutions, not to derive features or labels. The estymd carry column is the institution establishment date, known at the prediction instant and already the basis of AGE_MONTHS; it is not an outcome-derived field."
+    },
+    "feature_evidence": {
+      "AGE_MONTHS": {
+        "availability": "Derived from the institution master ESTYMD at the first year-end Call Report, with report-time ESTYMD used only when the master value is missing; current-vintage field presence verified, historical operational availability assumed.",
+        "source": "FDIC BankFind institutions ESTYMD with financials ESTYMD fallback",
+        "status": "assumed"
+      },
+      "ASSET": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials ASSET",
+        "status": "assumed"
+      },
+      "BKCLASS": {
+        "availability": "Known from the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials BKCLASS",
+        "status": "assumed"
+      },
+      "COREDEP": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials COREDEP",
+        "status": "assumed"
+      },
+      "DEP": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials DEP",
+        "status": "assumed"
+      },
+      "EQV": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials EQV",
+        "status": "assumed"
+      },
+      "LNLSNET": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials LNLSNET",
+        "status": "assumed"
+      },
+      "NCLNLSR": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials NCLNLSR",
+        "status": "assumed"
+      },
+      "NETINC": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials NETINC",
+        "status": "assumed"
+      },
+      "ROA": {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials ROA",
+        "status": "assumed"
+      },
+      "STALP": {
+        "availability": "Known from the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "source": "FDIC BankFind financials STALP",
+        "status": "assumed"
+      },
+      "cert": {
+        "availability": "Institution certificate number present in the source and used as the stable row ID.",
+        "source": "FDIC BankFind institutions and financials CERT",
+        "status": "verified"
+      },
+      "estymd": {
+        "availability": "Institution establishment date taken from the master ESTYMD, with report-time ESTYMD used only when the master value is missing; current-vintage presence verified, historical availability assumed. Shipped as a carry column and used only to derive AGE_MONTHS and to date each institution's entry into the cohort.",
+        "source": "FDIC BankFind institutions ESTYMD",
+        "status": "assumed"
+      },
+      "first_report_date": {
+        "availability": "REPDTE from the first annual December Call Report; used as the prediction instant.",
+        "source": "FDIC BankFind financials REPDTE",
+        "status": "verified"
+      }
+    },
+    "limitations": [
+      "Current-vintage FDIC BankFind data may be revised and do not prove what was operationally available at each historical decision instant.",
+      "Annual December snapshots only; the first downloaded December report can be left-truncated for establishments before 1990.",
+      "De novo identification uses ESTYMD and NEWCERT successor links; recharters, conversions or holding-company charters may be misclassified.",
+      "Failure is rare; class imbalance and limited holdout events constrain inference.",
+      "Ten-year windows overlap calendar time across cohorts and share macro shocks.",
+      "Call Report forms and accounting definitions changed over 1990-2009.",
+      "Failure data completeness is assumed; rows whose ten-year window extends beyond the latest observed failure date are excluded and counted so an unobserved failure cannot become a negative label.",
+      "Only FDIC-insured banks and savings institutions are covered.",
+      "Missing optional financial features are retained as missing, not imputed as zero.",
+      "No full row-level availability ledger; training_label_timing is unverified.",
+      "Every bank in a given cohort shares one December 31 report date, so a day-level cluster key built from the prediction instant would collapse an entire vintage into one cluster. The shipped establishment date is used as the row entry date for independence bookkeeping; it is a pre-outcome institution fact, not a feature of the failure process."
+    ],
+    "selection": {
+      "evidence": "First year-end December Call Report in the 1990-2009 annual snapshots; eligibility uses that report, the institution master establishment date, and NEWCERT successor links.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "FDIC BankFind current-vintage API downloads",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "estymd",
+  "expected_duplicate_ids": 0,
+  "external_threshold": {
+    "source": "Frozen task definition: ten years from first_report_date",
+    "unit": "years",
+    "value": 10
+  },
+  "features": [
+    "ASSET",
+    "EQV",
+    "NCLNLSR",
+    "ROA",
+    "NETINC",
+    "DEP",
+    "LNLSNET",
+    "COREDEP",
+    "BKCLASS",
+    "STALP",
+    "AGE_MONTHS"
+  ],
+  "features_documented_at": "prediction_time",
+  "high_cardinality_columns": [
+    "cert",
+    "first_report_date",
+    "estymd"
+  ],
+  "id_columns": [
+    "cert"
+  ],
+  "label_source_columns": [
+    "CERT",
+    "FAILDATE",
+    "RESTYPE"
+  ],
+  "measurements": [
+    {
+      "column": "ASSET",
+      "frame": "Call Report total assets at the first year-end report",
+      "unit": "thousands of USD"
+    },
+    {
+      "column": "EQV",
+      "frame": "equity capital divided by total assets at the first year-end report",
+      "unit": "percent"
+    },
+    {
+      "column": "NCLNLSR",
+      "frame": "noncurrent loans and leases divided by gross loans and leases at the first year-end report",
+      "unit": "percent"
+    },
+    {
+      "column": "ROA",
+      "frame": "net income divided by average assets at the first year-end report",
+      "unit": "percent"
+    },
+    {
+      "column": "NETINC",
+      "frame": "net income at the first year-end report",
+      "unit": "thousands of USD"
+    },
+    {
+      "column": "DEP",
+      "frame": "total deposits at the first year-end report",
+      "unit": "thousands of USD"
+    },
+    {
+      "column": "LNLSNET",
+      "frame": "net loans and leases at the first year-end report",
+      "unit": "thousands of USD"
+    },
+    {
+      "column": "COREDEP",
+      "frame": "core deposits at the first year-end report",
+      "unit": "thousands of USD"
+    },
+    {
+      "column": "BKCLASS",
+      "frame": "FDIC charter class at the first year-end report",
+      "unit": "code"
+    },
+    {
+      "column": "STALP",
+      "frame": "headquarters state at the first year-end report",
+      "unit": "two-letter code"
+    },
+    {
+      "column": "AGE_MONTHS",
+      "frame": "first_report_date minus ESTYMD",
+      "unit": "months"
+    },
+    {
+      "column": "estymd",
+      "frame": "institution establishment date carried from the master record",
+      "unit": "ISO date"
+    },
+    {
+      "column": "failed_10y",
+      "frame": "FDIC FAILURE record with FAILDATE strictly after first_report_date and on or before its tenth anniversary",
+      "unit": "binary"
+    }
+  ],
+  "name": "fdic-de-novo-bank-failure-10y",
+  "positive_label": 1,
+  "post_hoc_columns": [
+    "FAILDATE",
+    "RESTYPE"
+  ],
+  "split_windows": {
+    "eval": {
+      "end": "2005-01-01T00:00:00.000",
+      "start": "2000-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2010-01-01T00:00:00.000",
+      "start": "2005-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2000-01-01T00:00:00.000",
+      "start": "1990-01-01T00:00:00.000"
+    }
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "target": "failed_10y",
+  "task": {
+    "decision_user": "FDIC insurance-risk analyst or state or federal bank supervisor deciding which newly chartered banks to monitor more closely.",
+    "features": [
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Total assets in thousands of dollars; size.",
+        "name": "ASSET"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Equity capital divided by total assets, in percent; leverage buffer.",
+        "name": "EQV"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Noncurrent loans and leases divided by gross loans and leases, in percent; asset-quality distress.",
+        "name": "NCLNLSR"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Net income divided by average assets, in percent; profitability.",
+        "name": "ROA"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Net income in thousands of dollars; earnings level.",
+        "name": "NETINC"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Total deposits in thousands of dollars; funding base.",
+        "name": "DEP"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Net loans and leases in thousands of dollars; lending exposure.",
+        "name": "LNLSNET"
+      },
+      {
+        "availability": "Reported in the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Core deposits in thousands of dollars; funding stability.",
+        "name": "COREDEP"
+      },
+      {
+        "availability": "Known from the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "FDIC charter class code; charter and regulator type.",
+        "name": "BKCLASS"
+      },
+      {
+        "availability": "Known from the first year-end Call Report; current-vintage field presence verified, historical operational availability assumed. Missing values are retained as missing.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Two-letter state of the institution headquarters; geography.",
+        "name": "STALP"
+      },
+      {
+        "availability": "Derived from the institution master ESTYMD, with the report-time ESTYMD used only when the master value is missing; current-vintage field presence verified, historical operational availability assumed.",
+        "evidence_url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+        "meaning": "Age in months at first_report_date, derived from ESTYMD; replaces the raw establishment date as the concrete feature.",
+        "name": "AGE_MONTHS"
+      }
+    ],
+    "outcome_horizon": "10 years from the first year-end Call Report date.",
+    "population": "FDIC-insured domestic commercial banks and savings institutions whose earliest December Call Report in the 1990-2009 annual snapshots is between 1990-01-01 and 2009-12-31, with establishment date ESTYMD no more than 24 months before that report, positive ASSET, nonmissing ASSET, EQV, NCLNLSR and ROA, BKCLASS in N, NM, SM, SB, SI or SL, and not recorded as the successor of another institution through the NEWCERT field. ULTCERT is the ultimate parent certificate and is not a successor indicator. One row per CERT.",
+    "prediction_time": "At the first year-end Call Report date (REPDTE, December 31) after establishment; only that report's fields are used.",
+    "question": "Will a newly chartered FDIC-insured bank fail within ten years of its first year-end Call Report?",
+    "simple_references": "Majority-class (no failure); logistic regression using EQV alone; a state-and-year-only control model; persistence is degenerate because every eligible bank is open at the first report.",
+    "split_policy": "Fixed by first-report year: train 1990-1999, eval 2000-2004, holdout 2005-2009. Each bank contributes exactly one row, so no bank appears in more than one split. No embargo is needed because features come only from the first year-end report and no lag or rolling history is used; later cohorts cannot reveal an earlier cohort's target. Because every bank in a vintage shares the same December 31 report date, the shipped establishment date is used as the row entry date for independence bookkeeping.",
+    "target": "1 if the FDIC failures data contain a record for the same CERT with RESTYPE equal to FAILURE and FAILDATE strictly after first_report_date and on or before its tenth anniversary; otherwise 0. Assistance transactions and mergers are not failures.",
+    "usefulness": "The label is a future FDIC failure event, not a copied field. The model must combine capital adequacy, asset quality, earnings, funding structure, size and charter type to separate new banks that fail from those that survive; a single ratio is an incomplete baseline."
+  },
+  "time_column": "first_report_date",
+  "timing": {
+    "features": {
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "Call Report report date REPDTE; no historical publication timestamp is available",
+      "days_after_period_end": null,
+      "kind": "report_date",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "REPDTE",
+        "ESTYMD",
+        "ASSET",
+        "EQV",
+        "NCLNLSR",
+        "ROA",
+        "BKCLASS",
+        "NEWCERT"
+      ],
+      "rule": "Earliest December Call Report per CERT in 1990-2009 with ESTYMD within 24 months before report, positive ASSET, nonmissing ASSET, EQV, NCLNLSR and ROA, allowed BKCLASS, and no NEWCERT link from another institution identifying this CERT as its successor; one row per bank."
+    }
+  },
+  "unit_validation": {
+    "checks": 1,
+    "mismatches": 0,
+    "source": "source-checks.json: unit checks",
+    "evidence_sha256": "71dede13b18bcfb6ac026a1504d582c0bc92628fad67352e75cb8fc4b3c3535e"
+  },
+  "positive_events": {
+    "train": {
+      "positives": 20,
+      "distinct_events": 20
+    },
+    "eval": {
+      "positives": 70,
+      "distinct_events": 69
+    },
+    "holdout": {
+      "positives": 54,
+      "distinct_events": 49
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "5e20298eaf1c31751e2a69f5c1a9d65a1fb82836ba27586bbfc23432121017e5",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "6b716aaa3a03a0986a5dacfcdd6e698cf3a1e983325f7f5c2de48346bb1ece1b",
+    "all_results_sha256": "d576346724734bb9c0aebe0d4b5f8890817f6c2a4f730450a866c2c68fda8813",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "9d2d8798992d135694d878437c1a11b69a9ca68e7566de87087195a9b3d4e69d",
+        "bytes": 87221
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [],
+    "flag_count": 0,
+    "attempted": {
+      "statistical": 312,
+      "supervised": 420
+    },
+    "constant_or_uncovered": {
+      "statistical": 41,
+      "supervised": 326
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}

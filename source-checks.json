@@ -1,0 +1,371 @@
+{
+  "checks": [
+    {
+      "check": "Institutions endpoint required columns",
+      "observed": "headers ['ACTIVE', 'ADDRESS', 'ADDRESS2', 'ASSET', 'BKCLASS', 'CALLFORM', 'CB', 'CBSA', 'CBSA_DIV', 'CBSA_DIV_FLG', 'CBSA_DIV_NO', 'CBSA_METRO', 'CBSA_METRO_FLG', 'CBSA_METRO_NAME', 'CBSA_MICRO_FLG', 'CBSA_NO', 'CERT', 'CFPBEFFDTE', 'CFPBENDDTE', 'CFPBFLAG', 'CHANGEC1', 'CHANGEC10', 'CHANGEC11', 'CHANGEC2', 'CHANGEC3', 'CHANGEC4', 'CHANGEC5', 'CHANGEC6', 'CHANGEC7', 'CHANGEC8', 'CHANGEC9', 'CHARTER', 'CHRTAGNT', 'CITY', 'CITYHCR', 'CLCODE', 'CONSERVE', 'COUNTY', 'CSA', 'CSA_FLG', 'CSA_NO', 'DATEUPDT', 'DENOVO', 'DEP', 'DEPDOM', 'DOCKET', 'EFFDATE', 'ENDEFYMD', 'EQ', 'ESTYMD', 'FDICDBS', 'FDICREGN', 'FDICSUPV', 'FED', 'FEDCHRTR', 'FEDDESC', 'FED_RSSD', 'FORM31', 'HCTMULT', 'IBA', 'ID', 'INACTIVE', 'INSAGNT1', 'INSAGNT2', 'INSBIF', 'INSCOML', 'INSDATE', 'INSDIF', 'INSDROPDATE', 'INSFDIC', 'INSSAIF', 'INSSAVE', 'INSTAG', 'INSTCRCD', 'LATITUDE', 'LAW_SASSER_FLG', 'LEI', 'LONGITUDE', 'MDI_STATUS_CODE', 'MDI_STATUS_DESC', 'MUTUAL', 'NAME', 'NAMEHCR', 'NETINC', 'NETINCQ', 'NEWCERT', 'OAKAR', 'OCCDIST', 'OCCDISTDESC', 'OFFDOM', 'OFFFOR', 'OFFICES', 'OFFOA', 'OI', 'PARCERT', 'PRIORNAME1', 'PRIORNAME2', 'PRIORNAME3', 'PRIORNAME4', 'PRIORNAME5', 'PRIORNAME6', 'PRIORNAME7', 'PRIORNAME8', 'PRIORNAME9', 'PROCDATE', 'QBPRCOML', 'REGAGENT2', 'REGAGNT', 'REPDTE', 'RISDATE', 'ROA', 'ROAPTX', 'ROAPTXQ', 'ROAQ', 'ROE', 'ROEQ', 'RSSDHCR', 'RUNDATE', 'S10T250B', 'SASSER', 'SPECGRP', 'SPECGRPN', 'STALP', 'STALPHCR', 'STCHRTR', 'STCNTY', 'STNAME', 'STNUM', 'SUBCHAPS', 'SUPRV_FD', 'SZ100', 'SZ100T1B', 'SZ1BT10B', 'SZ250BP', 'TE01N528', 'TE01N529', 'TE02N528', 'TE02N529', 'TE03N528', 'TE03N529', 'TE04N528', 'TE04N529', 'TE05N528', 'TE05N529', 'TE06N528', 'TE06N529', 'TE07N528', 'TE08N528', 'TE09N528', 'TE10N528', 'TRACT', 'TRUST', 'ULTCERT', 'UNINUM', 'WEBADDR', 'ZIP', 'count', 'CHANGEC12', 'CHANGEC13', 'CHANGEC14', 'CHANGEC15']; missing names []; member institutions_0.csv",
+      "expected": "required columns ['CERT', 'ESTYMD', 'BKCLASS', 'STALP', 'ULTCERT', 'NEWCERT']",
+      "passed": true
+    },
+    {
+      "check": "Institutions master unique certificate count",
+      "observed": "unique certificate numbers 27838; duplicate rows 0; member institutions_0.csv",
+      "expected": "publisher evidence 27838 records",
+      "passed": true
+    },
+    {
+      "check": "Institutions source example certificate 57488 fields",
+      "observed": "ESTYMD 2005-01-25; BKCLASS NM; ULTCERT 20179; NEWCERT 20179",
+      "expected": "ESTYMD 2005-01-25; BKCLASS NM; ULTCERT 20179 as the ultimate parent certificate; NEWCERT recorded separately",
+      "passed": true
+    },
+    {
+      "check": "Financials request shape and core field set",
+      "observed": "page size 10000; extra fields requested True; missing core fields []; first members ['financials_1990_0.csv', 'financials_1990_10000.csv', 'financials_1991_0.csv']",
+      "expected": "page size at or below the published maximum of 10000 and every core Call Report field present",
+      "passed": true
+    },
+    {
+      "check": "Financials endpoint required columns",
+      "observed": "headers ['ASSET', 'BKCLASS', 'CERT', 'COREDEP', 'DEP', 'EQV', 'ESTYMD', 'ID', 'LNLSNET', 'NCLNLSR', 'NETINC', 'REPDTE', 'ROA', 'STALP']; missing names []; member financials_1990_0.csv",
+      "expected": "required columns ['CERT', 'REPDTE', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP']",
+      "passed": true
+    },
+    {
+      "check": "Financials certificate numbers nonmissing",
+      "observed": "missing certificate rows 0",
+      "expected": "0 missing certificate rows",
+      "passed": true
+    },
+    {
+      "check": "Financials report dates parse",
+      "observed": "unparseable report dates 0",
+      "expected": "0 unparseable report dates",
+      "passed": true
+    },
+    {
+      "check": "Financials snapshots are December 31 only",
+      "observed": "non-December-31 rows 0",
+      "expected": "0 rows outside December 31",
+      "passed": true
+    },
+    {
+      "check": "Financials snapshot count 1990",
+      "observed": "paged total rows 15425",
+      "expected": "publisher evidence 15425",
+      "passed": true
+    },
+    {
+      "check": "Financials snapshot count 2007",
+      "observed": "paged total rows 8631",
+      "expected": "publisher evidence 8631",
+      "passed": true
+    },
+    {
+      "check": "Financials source example certificate 10002 at 2007-12-31",
+      "observed": "ASSET 252697.0; EQV 10.63407954981658; NCLNLSR 2.0231807391222203; ROA 0.8206242294259197",
+      "expected": "ASSET 252697; EQV 10.634; NCLNLSR 2.023; ROA 0.8206",
+      "passed": true
+    },
+    {
+      "check": "First report years inside the 1990-2009 snapshots",
+      "observed": "min year 1990; max year 2009",
+      "expected": "all first report years between 1990 and 2009",
+      "passed": true
+    },
+    {
+      "check": "Establishment dates parse for candidate rows",
+      "observed": "unparseable nonempty establishment dates 0",
+      "expected": "0 unparseable nonempty establishment dates",
+      "passed": true
+    },
+    {
+      "check": "Establishment date inside the 24 months before the first report",
+      "observed": "missing establishment dates 0; future establishment dates 0; outside-window rows 14935; min age days 0; max age days 729; rows 3475",
+      "expected": "establishment date present and between 0 and 24 months before the first report",
+      "passed": true
+    },
+    {
+      "check": "Required financial fields parse",
+      "observed": "invalid nonempty counts {'ASSET': 0, 'EQV': 0, 'NCLNLSR': 0, 'ROA': 0}",
+      "expected": "0 invalid nonempty counts for ASSET, EQV, NCLNLSR and ROA",
+      "passed": true
+    },
+    {
+      "check": "Required financial fields nonmissing",
+      "observed": "missing before exclusion {'ASSET': 0, 'EQV': 0, 'NCLNLSR': 0, 'ROA': 0}; rows left 3475",
+      "expected": "rows with missing required fields excluded; no zero fill",
+      "passed": true
+    },
+    {
+      "check": "Positive total assets",
+      "observed": "minimum ASSET 39.0",
+      "expected": "ASSET greater than 0",
+      "passed": true
+    },
+    {
+      "check": "Charter class filter",
+      "observed": "included classes ['N', 'NM', 'SB', 'SI', 'SL', 'SM']; counts before filter {'NM': 1840, 'N': 667, 'SB': 348, 'SM': 229, 'SL': 213, 'NC': 124, 'SI': 54}",
+      "expected": "included classes subset of the declared set and excluded codes counted rather than aborting",
+      "passed": true
+    },
+    {
+      "check": "Cohort certificate numbers usable as row identifiers",
+      "observed": "rows excluded for a non-positive or nonnumeric certificate number 0; sample []; retained rows 3351",
+      "expected": "retained cohort rows all carry a positive integer certificate number; unusable numbers are excluded and counted",
+      "passed": true
+    },
+    {
+      "check": "One row per certificate",
+      "observed": "duplicate certificate rows 0; rows 3351",
+      "expected": "0 duplicate certificate rows",
+      "passed": true
+    },
+    {
+      "check": "NEWCERT successor link table",
+      "observed": "distinct successor certificate numbers 7962; sample ['100', '10002', '10003', '10004', '10005']",
+      "expected": "at least one NEWCERT link is available to identify institutions that are successors of another record",
+      "passed": true
+    },
+    {
+      "check": "Successor institution filter",
+      "observed": "excluded successor rows 1025; rows kept 2326",
+      "expected": "0 kept rows appear as the successor of another institution through NEWCERT",
+      "passed": true
+    },
+    {
+      "check": "Institution certificate linkage fields",
+      "observed": "ULTCERT nonmissing 27805; NEWCERT nonmissing 22694",
+      "expected": "ULTCERT recorded as the ultimate parent certificate and not used for successor exclusion; NEWCERT links identify successor institutions",
+      "passed": true
+    },
+    {
+      "check": "Failures endpoint required columns",
+      "observed": "headers ['CERT', 'FAILDATE', 'ID', 'NAME', 'RESTYPE']; missing names []; member failures.csv",
+      "expected": "required columns ['CERT', 'NAME', 'FAILDATE', 'RESTYPE']",
+      "passed": true
+    },
+    {
+      "check": "Failures transaction type codes",
+      "observed": "counts {'FAILURE': 3524, 'ASSISTANCE': 593}",
+      "expected": "FAILURE rows present and used for labels; assistance and other codes counted and never labelled as failures",
+      "passed": true
+    },
+    {
+      "check": "Failure dates present and parse for FAILURE records",
+      "observed": "unparseable nonempty dates 0; missing dates 0",
+      "expected": "0 unparseable and 0 missing FAILURE dates",
+      "passed": true
+    },
+    {
+      "check": "Failures source example certificate 24660",
+      "observed": "NAME DOUGLASS NATIONAL BANK; FAILDATE 2008-01-25; RESTYPE FAILURE",
+      "expected": "NAME DOUGLASS NATIONAL BANK; FAILDATE 2008-01-25; RESTYPE FAILURE",
+      "passed": true
+    },
+    {
+      "check": "Ten-year target windows observed in the failure feed",
+      "observed": "rows removed for an unobserved window 0; sample []; last failure date 2026-07-17; latest retained window end 2019-12-31; rows kept 2326",
+      "expected": "every retained bank has its ten-year window end on or before the last observed failure date, so an unobserved failure can never become a negative label",
+      "passed": true
+    },
+    {
+      "check": "Candidate cohort nonempty",
+      "observed": "rows 2326",
+      "expected": "at least one eligible bank",
+      "passed": true
+    },
+    {
+      "check": "Optional financial fields parse",
+      "observed": "invalid nonempty counts {'NETINC': 0, 'DEP': 0, 'LNLSNET': 0, 'COREDEP': 0}",
+      "expected": "0 invalid nonempty counts; missing values retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Ten-year target horizon unit and frame",
+      "observed": "sample report date 1990-12-31; window end 2000-12-31",
+      "expected": "window end is the report date plus 10 calendar years",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "Assembled target values binary",
+      "observed": "values [0, 1]",
+      "expected": "subset of 0 and 1; unknown outcomes excluded rather than labelled negative",
+      "passed": true
+    },
+    {
+      "check": "Nonempty split train",
+      "observed": "rows 1189",
+      "expected": "at least one row",
+      "passed": true
+    },
+    {
+      "check": "Positive target events in train",
+      "observed": "positives 20; rows 1189",
+      "expected": "at least one positive event",
+      "passed": true
+    },
+    {
+      "check": "Nonempty split eval",
+      "observed": "rows 576",
+      "expected": "at least one row",
+      "passed": true
+    },
+    {
+      "check": "Positive target events in eval",
+      "observed": "positives 70; rows 576",
+      "expected": "at least one positive event",
+      "passed": true
+    },
+    {
+      "check": "Nonempty split holdout",
+      "observed": "rows 561",
+      "expected": "at least one row",
+      "passed": true
+    },
+    {
+      "check": "Positive target events in holdout",
+      "observed": "positives 54; rows 561",
+      "expected": "at least one positive event",
+      "passed": true
+    },
+    {
+      "check": "Output columns train",
+      "observed": "['cert', 'first_report_date', 'estymd', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP', 'BKCLASS', 'STALP', 'AGE_MONTHS', 'failed_10y']",
+      "expected": "['cert', 'first_report_date', 'estymd', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP', 'BKCLASS', 'STALP', 'AGE_MONTHS', 'failed_10y']",
+      "passed": true
+    },
+    {
+      "check": "Output columns eval",
+      "observed": "['cert', 'first_report_date', 'estymd', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP', 'BKCLASS', 'STALP', 'AGE_MONTHS', 'failed_10y']",
+      "expected": "['cert', 'first_report_date', 'estymd', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP', 'BKCLASS', 'STALP', 'AGE_MONTHS', 'failed_10y']",
+      "passed": true
+    },
+    {
+      "check": "Output columns holdout",
+      "observed": "['cert', 'first_report_date', 'estymd', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP', 'BKCLASS', 'STALP', 'AGE_MONTHS', 'failed_10y']",
+      "expected": "['cert', 'first_report_date', 'estymd', 'ASSET', 'EQV', 'NCLNLSR', 'ROA', 'NETINC', 'DEP', 'LNLSNET', 'COREDEP', 'BKCLASS', 'STALP', 'AGE_MONTHS', 'failed_10y']",
+      "passed": true
+    },
+    {
+      "check": "Target is binary 0 or 1",
+      "observed": "values [0, 1]",
+      "expected": "subset of 0 and 1",
+      "passed": true
+    },
+    {
+      "check": "Stable IDs unique across splits",
+      "observed": "duplicate IDs 0",
+      "expected": "0 duplicate IDs",
+      "passed": true
+    },
+    {
+      "check": "Split window train",
+      "observed": "min 1990-12-31; max 1999-12-31",
+      "expected": "half-open 1990-01-01 to 2000-01-01",
+      "passed": true
+    },
+    {
+      "check": "Split window eval",
+      "observed": "min 2000-12-31; max 2004-12-31",
+      "expected": "half-open 2000-01-01 to 2005-01-01",
+      "passed": true
+    },
+    {
+      "check": "Split window holdout",
+      "observed": "min 2005-12-31; max 2009-12-31",
+      "expected": "half-open 2005-01-01 to 2010-01-01",
+      "passed": true
+    },
+    {
+      "check": "Split IDs disjoint",
+      "observed": "overlaps {'train_eval': 0, 'train_holdout': 0, 'eval_holdout': 0}",
+      "expected": "0 overlapping IDs",
+      "passed": true
+    },
+    {
+      "check": "Institution entry date carry column in train",
+      "observed": "nonmissing 1189; distinct entry dates 820; rows 1189",
+      "expected": "every row carries the establishment date already used for AGE_MONTHS and the split holds more than one distinct entry date",
+      "passed": true
+    },
+    {
+      "check": "Institution entry date carry column in eval",
+      "observed": "nonmissing 576; distinct entry dates 395; rows 576",
+      "expected": "every row carries the establishment date already used for AGE_MONTHS and the split holds more than one distinct entry date",
+      "passed": true
+    },
+    {
+      "check": "Institution entry date carry column in holdout",
+      "observed": "nonmissing 561; distinct entry dates 375; rows 561",
+      "expected": "every row carries the establishment date already used for AGE_MONTHS and the split holds more than one distinct entry date",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage ASSET",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage EQV",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage NCLNLSR",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage ROA",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage NETINC",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage DEP",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage LNLSNET",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage COREDEP",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage BKCLASS",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage STALP",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    },
+    {
+      "check": "Feature nonmissing coverage AGE_MONTHS",
+      "observed": "nonmissing by split {'train': 1189, 'eval': 576, 'holdout': 561}",
+      "expected": "at least one nonmissing value overall; missing retained rather than zero filled",
+      "passed": true
+    }
+  ]
+}

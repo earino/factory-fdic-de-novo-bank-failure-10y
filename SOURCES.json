@@ -1,0 +1,261 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://catalog.data.gov/dataset/bank-failures-and-assistance-data",
+    "bytes": 144979,
+    "sha256": "9e01dc0ba0e0bf97998ef779b592586a5c804f703aa05c2140176e42744089fd",
+    "retrieved_at_unix": 1796359584.3343518,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://api.fdic.gov/banks/docs/",
+    "bytes": 32871,
+    "sha256": "6094a3a9a88abf00c49b363d08248a12af69b8c9df8585665bfdfd4b7908a39d",
+    "retrieved_at_unix": 1796359585.3498213,
+    "transport_attempts": 1
+  },
+  "institutions_0.csv": {
+    "url": "https://api.fdic.gov/banks/institutions?format=csv&limit=10000&offset=0",
+    "bytes": 8722854,
+    "sha256": "241e2bb580df4d1253a3a8585bdb51ebcb4e0710cc0fa90ceedaf8562461929b",
+    "retrieved_at_unix": 1796359590.7899117,
+    "transport_attempts": 1
+  },
+  "institutions_10000.csv": {
+    "url": "https://api.fdic.gov/banks/institutions?format=csv&limit=10000&offset=10000",
+    "bytes": 8958819,
+    "sha256": "1b5d2686fef21cd48c66fac48dc101faf5cd358670003c94ef38b0f40c69a858",
+    "retrieved_at_unix": 1796359596.6146083,
+    "transport_attempts": 1
+  },
+  "institutions_20000.csv": {
+    "url": "https://api.fdic.gov/banks/institutions?format=csv&limit=10000&offset=20000",
+    "bytes": 7036532,
+    "sha256": "6fa37a77061275a48d0810dee7e7a2172ab553d682899d66262950173b960be9",
+    "retrieved_at_unix": 1796359601.878517,
+    "transport_attempts": 1
+  },
+  "financials_1990_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19901231",
+    "bytes": 1364672,
+    "sha256": "a9041b2f56af45ba17259e8ad210920eaf8f78d37f694533d6bee9c34adba877",
+    "retrieved_at_unix": 1796359607.896367,
+    "transport_attempts": 1
+  },
+  "financials_1990_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19901231",
+    "bytes": 734638,
+    "sha256": "825e0f27d2642b7b51d3ee4c3a0b0fc36c9306f6069a556435f7027c6817b024",
+    "retrieved_at_unix": 1796359613.1846964,
+    "transport_attempts": 1
+  },
+  "financials_1991_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19911231",
+    "bytes": 1367077,
+    "sha256": "11c8e256be775b9a7cda51bd77affd718acba9de2ee75aa38956204270a2f835",
+    "retrieved_at_unix": 1796359619.2620993,
+    "transport_attempts": 1
+  },
+  "financials_1991_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19911231",
+    "bytes": 629417,
+    "sha256": "af63314fc6352f2321e8748f89b3d43cc148d637c206aef83392bdd7c055d134",
+    "retrieved_at_unix": 1796359623.1673963,
+    "transport_attempts": 1
+  },
+  "financials_1992_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19921231",
+    "bytes": 1366641,
+    "sha256": "5401aacd9e98896387e76ab3dce80afdb24bdc7fe88ea0828bcda1356fa62350",
+    "retrieved_at_unix": 1796359628.9223723,
+    "transport_attempts": 1
+  },
+  "financials_1992_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19921231",
+    "bytes": 541937,
+    "sha256": "3b96f1ddda1a6b9baaed470ce09701cfb2b2afda9675923336b6891759069c31",
+    "retrieved_at_unix": 1796359632.2606306,
+    "transport_attempts": 1
+  },
+  "financials_1993_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19931231",
+    "bytes": 1367477,
+    "sha256": "a62f0ebb0492c5d2f5015726d44ae319dcdfc05b1ec8d02d2da02b0530d5b679",
+    "retrieved_at_unix": 1796359637.7962112,
+    "transport_attempts": 1
+  },
+  "financials_1993_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19931231",
+    "bytes": 455075,
+    "sha256": "228a2f843066146112f64a0b4d04e1285525beb188d8dcb3b9f23128f50b6298",
+    "retrieved_at_unix": 1796359641.0552564,
+    "transport_attempts": 1
+  },
+  "financials_1994_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19941231",
+    "bytes": 1363034,
+    "sha256": "a0d023a3b56a1af3cab97df50109936c20ae513ce12a1d641504b9fa5f8dd4ab",
+    "retrieved_at_unix": 1796359646.5077744,
+    "transport_attempts": 1
+  },
+  "financials_1994_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19941231",
+    "bytes": 366361,
+    "sha256": "9ea25ef183ac051be802843ef6b20dd37650dbf5c02b716b9c8fc7b3a1a040ef",
+    "retrieved_at_unix": 1796359649.2740881,
+    "transport_attempts": 1
+  },
+  "financials_1995_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19951231",
+    "bytes": 1363607,
+    "sha256": "5a58360678a1a9c174d5bcb3c558d614b026e80c48a05d04dba3e99b8eb054cc",
+    "retrieved_at_unix": 1796359654.8382025,
+    "transport_attempts": 1
+  },
+  "financials_1995_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19951231",
+    "bytes": 281591,
+    "sha256": "f1a4fea4f125dd229d08b45f1b8bf096670985f2ff419b6596378f00f56841b1",
+    "retrieved_at_unix": 1796359657.1911423,
+    "transport_attempts": 1
+  },
+  "financials_1996_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19961231",
+    "bytes": 1364434,
+    "sha256": "632972596152b2d18759f688f932d0a19134eecb8a77fab37033a2307af4ad43",
+    "retrieved_at_unix": 1796359662.7886229,
+    "transport_attempts": 1
+  },
+  "financials_1996_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19961231",
+    "bytes": 212092,
+    "sha256": "34f7219c84d2c9494c0175afbc5661a019ea64542b5f234fc85622174c356e72",
+    "retrieved_at_unix": 1796359665.078376,
+    "transport_attempts": 1
+  },
+  "financials_1997_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19971231",
+    "bytes": 1363039,
+    "sha256": "f6b13216659307b8369d0f1aecc8dbeb72b70c3cd1513396754c8ada39565b26",
+    "retrieved_at_unix": 1796359670.6442719,
+    "transport_attempts": 1
+  },
+  "financials_1997_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19971231",
+    "bytes": 141868,
+    "sha256": "824515250b360c7e2b1d8cd0520b17b9e42de7a2a0a02953d0d491668876298b",
+    "retrieved_at_unix": 1796359672.4524944,
+    "transport_attempts": 1
+  },
+  "financials_1998_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19981231",
+    "bytes": 1361821,
+    "sha256": "8f1d23c03da49ebde3fd59c9c17888e9cc7d0eacac5d7eb49459e74795be1bed",
+    "retrieved_at_unix": 1796359678.1007833,
+    "transport_attempts": 1
+  },
+  "financials_1998_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19981231",
+    "bytes": 79245,
+    "sha256": "1ea32dea2f1ef30b383dea0e0a9e6d5568e70abb33f3623d9c94f1c753def246",
+    "retrieved_at_unix": 1796359679.5654013,
+    "transport_attempts": 1
+  },
+  "financials_1999_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19991231",
+    "bytes": 1359352,
+    "sha256": "e2509acbd1820c8efa60e5922f9e9d9166fc354abcfbfe7c5368e8f9db2157b4",
+    "retrieved_at_unix": 1796359685.6905246,
+    "transport_attempts": 1
+  },
+  "financials_1999_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A19991231",
+    "bytes": 46512,
+    "sha256": "7a4dc476c0a927ca06260a4ca4d0739344c10d04489fa62b466f172beaf22c28",
+    "retrieved_at_unix": 1796359686.8909914,
+    "transport_attempts": 1
+  },
+  "financials_2000_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20001231",
+    "bytes": 1359693,
+    "sha256": "de2a0bcbdd810ff776d5878206804e55b8abe0ccf99dcc00e7f2e8255e2df34e",
+    "retrieved_at_unix": 1796359692.6803155,
+    "transport_attempts": 1
+  },
+  "financials_2000_10000.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=10000&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20001231",
+    "bytes": 2814,
+    "sha256": "b5677d2b8bb3205d3b8d2ee55b9f89664a739b2e187e0f73b14edac19f66df2b",
+    "retrieved_at_unix": 1796359693.5959384,
+    "transport_attempts": 1
+  },
+  "financials_2001_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20011231",
+    "bytes": 1327100,
+    "sha256": "8c2f2fbd5e9c362ca608a6cf3647939801af92d4cd34ad296d2ae403af92ddc8",
+    "retrieved_at_unix": 1796359699.2222223,
+    "transport_attempts": 1
+  },
+  "financials_2002_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20021231",
+    "bytes": 1292140,
+    "sha256": "0741c21dbf61094f7d89d1d1bba6c30e5bc175a95767a92b1df37e4e4ca685af",
+    "retrieved_at_unix": 1796359704.451779,
+    "transport_attempts": 1
+  },
+  "financials_2003_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20031231",
+    "bytes": 1269498,
+    "sha256": "8c69cdecfeca1e97069b37a08b85493822b6dae1fd690edac43556f63de1e23d",
+    "retrieved_at_unix": 1796359709.9279475,
+    "transport_attempts": 1
+  },
+  "financials_2004_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20041231",
+    "bytes": 1240747,
+    "sha256": "6703a07a42b75dfa57545ce76b1c6f16179ca6cf899facbaabe3698154620523",
+    "retrieved_at_unix": 1796359715.1601686,
+    "transport_attempts": 1
+  },
+  "financials_2005_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20051231",
+    "bytes": 1220133,
+    "sha256": "3f9d527b6f35e4b3fc531b9a4dab24a1a0bd1c17a1ec0b89ee93d76fa58d1a57",
+    "retrieved_at_unix": 1796359720.3553133,
+    "transport_attempts": 1
+  },
+  "financials_2006_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20061231",
+    "bytes": 1199085,
+    "sha256": "b7123ef9a9f98f533b31bf2711e49e615c973367ae137077cdd4c0687cbcd6dc",
+    "retrieved_at_unix": 1796359725.3383884,
+    "transport_attempts": 1
+  },
+  "financials_2007_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20071231",
+    "bytes": 1181705,
+    "sha256": "b0fb58878ac7fc28c2e13ef423aa7849922a3df46b1be6958c7343bf27640091",
+    "retrieved_at_unix": 1796359730.5617857,
+    "transport_attempts": 1
+  },
+  "financials_2008_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20081231",
+    "bytes": 1157331,
+    "sha256": "e86aba20f830708067d615124bced195528e85aa41cd245c0cefd3922e6269d5",
+    "retrieved_at_unix": 1796359735.531773,
+    "transport_attempts": 1
+  },
+  "financials_2009_0.csv": {
+    "url": "https://api.fdic.gov/banks/financials?format=csv&limit=10000&offset=0&fields=CERT,REPDTE,ASSET,EQV,NCLNLSR,ROA,NETINC,DEP,LNLSNET,COREDEP,BKCLASS,STALP,ESTYMD&filters=REPDTE%3A20091231",
+    "bytes": 1120675,
+    "sha256": "f81f96db28daed7fca936b08ac6934aa8a661500a663e38adabe1c4be03f1c37",
+    "retrieved_at_unix": 1796359742.1566577,
+    "transport_attempts": 1
+  },
+  "failures.csv": {
+    "url": "https://api.fdic.gov/banks/failures?format=csv&limit=10000&fields=CERT,NAME,FAILDATE,RESTYPE",
+    "bytes": 246716,
+    "sha256": "2373054d19f27b18faaea8aaf56679d1e70568dc26b6c2407fc1f17192b609c1",
+    "retrieved_at_unix": 1796359745.933361,
+    "transport_attempts": 1
+  }
+}

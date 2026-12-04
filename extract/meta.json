@@ -1,0 +1,51 @@
+{
+  "name": "fdic-de-novo-bank-failure-10y",
+  "description": "Will a newly chartered FDIC-insured bank fail within ten years of its first year-end Call Report?",
+  "target": "failed_10y",
+  "positive_label": 1,
+  "id_columns": [
+    "cert"
+  ],
+  "columns": [
+    "cert",
+    "first_report_date",
+    "estymd",
+    "ASSET",
+    "EQV",
+    "NCLNLSR",
+    "ROA",
+    "NETINC",
+    "DEP",
+    "LNLSNET",
+    "COREDEP",
+    "BKCLASS",
+    "STALP",
+    "AGE_MONTHS",
+    "failed_10y"
+  ],
+  "rows": {
+    "train": 1189,
+    "eval": 576,
+    "holdout": 561
+  },
+  "positive_rate": {
+    "train": 0.01682085786375105,
+    "eval": 0.12152777777777778,
+    "holdout": 0.0962566844919786
+  },
+  "split": {
+    "eval": {
+      "end": "2005-01-01T00:00:00.000",
+      "start": "2000-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2010-01-01T00:00:00.000",
+      "start": "2005-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2000-01-01T00:00:00.000",
+      "start": "1990-01-01T00:00:00.000"
+    }
+  },
+  "split_description": "Fixed by first-report year: train 1990-1999, eval 2000-2004, holdout 2005-2009. Each bank contributes exactly one row, so no bank appears in more than one split. No embargo is needed because features come only from the first year-end report and no lag or rolling history is used; later cohorts cannot reveal an earlier cohort's target."
+}
