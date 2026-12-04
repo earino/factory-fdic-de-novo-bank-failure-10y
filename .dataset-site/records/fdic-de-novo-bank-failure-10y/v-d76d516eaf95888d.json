@@ -1,0 +1,320 @@
+{
+  "artifact_version": "5d22b455d77f500ae51f91e206e8a4c60cf59bd0aaa92dfedd0a09a674e0799f",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 676,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "0fb5782ab6cf712d80aa54b70fc4f2f3aff0f056e44d3af540af7f7bb312e7b1"
+    },
+    "LICENSE.md": {
+      "bytes": 1070,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "c1440bd519071c254b91950235503adc707679a694da909afd6859564dbdf33a"
+    },
+    "README.md": {
+      "bytes": 5227,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/README.md",
+      "hf_path": "README.md",
+      "sha256": "b3654efa89b1f261d6bf2eb20576b775b0639cff9a46c0d49064570451c9c6d0"
+    },
+    "SOURCES.json": {
+      "bytes": 14547,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "07933d995ad79c6b657d9a69d7c2427b701799963dd99c8377c19e489412ba91"
+    },
+    "evaluation.json": {
+      "bytes": 3068,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "7d59906e57a77260ff3102f82ead61d4d8937bd813b77ae2703b1d9a13a3d29f"
+    },
+    "extract__meta.json": {
+      "bytes": 1374,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "094b0e27ff52cd959d41ec00f5d67b3962255a17ebc44f9440ff1aa2fc998b70"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 63187,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "79f79dfd766a62731ab93c34ff7bd07b70c036a6a8b595a84e9d2e0e2799ad14"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 64442,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "2f0341114d346b2e27e392fec8a405a0265911be8c0367c02301f91e9613ed83"
+    },
+    "extract__public__train.csv": {
+      "bytes": 134072,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "7044312aa06942b2b008f99c8ee518c0a4f6d1b694c39a5ccd07ab23f950fb84"
+    },
+    "extract__quality.json": {
+      "bytes": 19784,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "e00224ad79211c5e02fd2957492d381b78ffd960a069def9171231eac3bdf900"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 18219,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "c8fc3607354439a8eb6abead7b296339e97972bb13739b8a95daa33805a486e1"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 35806,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "20d07926af4e90ee94c22204a0aa6f82ef535be302df721134670a6410277e53"
+    },
+    "reproduction__construction.json": {
+      "bytes": 22610,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "eb3c9436a6848ce1cef59e53826502c5e0a8c41057cfc6aa6fa07ef8d0db391f"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "01c9162b6b79586b64c15d6385b33f92573c53544348e4c367184effdb0fffb0"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 17529,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "0613b1ce4963d80f9761919ee931ee8d2ad11abd7f954e384c7476e526733ab5"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 5607,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "0c60eed4968cd342148efbaac7e4fa98f00708d8e6c14c0929928687b9af1ea3"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 17646,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "71dede13b18bcfb6ac026a1504d582c0bc92628fad67352e75cb8fc4b3c3535e"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 17996248,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "7eda2a69744a4b45f0e35d44e180d1c9e1b40f9599ddc004dde66785ea629b3f"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/download/v-d76d516eaf95888d/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.5,
+      "Validation calendar_identity brier": 0.11772231608405523,
+      "Validation full_model auc": 0.5776962168266517,
+      "Validation full_model brier": 0.11568607093115253,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.11772231608405523
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "fdic-de-novo-bank-failure-10y",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "Federal Deposit Insurance Corporation (FDIC)",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-fdic-de-novo-bank-failure-10y",
+  "hf_repository": "earino/factory-fdic-de-novo-bank-failure-10y",
+  "licenses": {
+    "attribution": "Federal Deposit Insurance Corporation (FDIC)",
+    "citation": "Federal Deposit Insurance Corporation. BankFind Suite: Bank Failures and Assistance Data. https://banks.data.fdic.gov/bankfind-suite/failures (accessed 2026-11-30).",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "U.S. Government public domain (USA.gov Public Domain label 1.0)"
+  },
+  "limitations": [
+    "Left truncation: banks that fail before their first year-end Call Report are excluded, so the cohort is survivor-conditioned.",
+    "De novo identification relies on establishment date and predecessor fields; some recharters, conversions, or holding-company charters may be misclassified.",
+    "Failure is rare and the de novo subset is smaller than all FDIC failures; class imbalance and limited holdout events constrain inference.",
+    "One row per bank and no within-bank history: the model cannot use deterioration after the first report; this is deliberate to avoid cross-row leakage.",
+    "Ten-year label windows overlap calendar time across cohorts; cohorts are bank-disjoint but share macro shocks (1990s, 2008-2012), so performance is regime-dependent.",
+    "Call Report forms and accounting definitions changed over 1990-2009; not all fields are comparable across the full window.",
+    "FDIC data are current-vintage and may be revised; they do not prove what was operationally available at each historical decision instant.",
+    "The target uses only RESTYPE=FAILURE; the FAILED flag includes assisted mergers and payoffs and is not used as the label.",
+    "Only FDIC-insured banks and savings institutions are covered; credit unions, foreign bank branches, and nonbank lenders are excluded.",
+    "The data.gov designation is U.S. government public domain, not a worldwide dedication; bank names, logos, and trademarks remain third-party rights, and FDIC endorsement must not be implied.",
+    "API pagination and rate limits, plus missing early-year fields, require explicit handling; no metrics are reported here.",
+    "Current-vintage FDIC BankFind data may be revised and do not prove what was operationally available at each historical decision instant.",
+    "Annual December snapshots only; the first downloaded December report can be left-truncated for establishments before 1990.",
+    "De novo identification uses ESTYMD and NEWCERT successor links; recharters, conversions or holding-company charters may be misclassified.",
+    "Failure is rare; class imbalance and limited holdout events constrain inference.",
+    "Ten-year windows overlap calendar time across cohorts and share macro shocks.",
+    "Call Report forms and accounting definitions changed over 1990-2009.",
+    "Failure data completeness is assumed; rows whose ten-year window extends beyond the latest observed failure date are excluded and counted so an unobserved failure cannot become a negative label.",
+    "Only FDIC-insured banks and savings institutions are covered.",
+    "Missing optional financial features are retained as missing, not imputed as zero.",
+    "No full row-level availability ledger; training_label_timing is unverified.",
+    "Every bank in a given cohort shares one December 31 report date, so a day-level cluster key built from the prediction instant would collapse an entire vintage into one cluster. The shipped establishment date is used as the row entry date for independence bookkeeping; it is a pre-outcome institution fact, not a feature of the failure process.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "Will a newly chartered FDIC-insured bank fail within ten years of its first year-end Call Report?",
+      "Population: FDIC-insured domestic commercial banks and savings institutions whose earliest December Call Report in the 1990-2009 annual snapshots is between 1990-01-01 and 2009-12-31, with establishment date ESTYMD no more than 24 months before that report, positive ASSET, nonmissing ASSET, EQV, NCLNLSR and ROA, BKCLASS in N, NM, SM, SB, SI or SL, and not recorded as the successor of another institution through the NEWCERT field. ULTCERT is the ultimate parent certificate and is not a successor indicator. One row per CERT.",
+      "Target: 1 if the FDIC failures data contain a record for the same CERT with RESTYPE = FAILURE and FAILDATE strictly after the first-report date and on or before its tenth anniversary; otherwise 0. Assistance transactions and mergers are not failures.",
+      "Prediction time: At the first year-end Call Report date (REPDTE, December 31) after establishment; only that report's fields are used.",
+      "Splits: Fixed by first-report year: train 1990-1999, eval 2000-2004, holdout 2005-2009. Each bank contributes exactly one row, so no bank appears in more than one split. No embargo is needed because features come only from the first year-end report and no lag or rolling history is used; later cohorts cannot reveal an earlier cohort's target.",
+      "Outcome horizon: 10 years from the first year-end Call Report date.",
+      "Inputs: ASSET: Total assets in thousands of dollars; size.; EQV: Equity capital divided by total assets, in percent; leverage buffer.; NCLNLSR: Noncurrent loans and leases divided by gross loans and leases, in percent; asset-quality distress.; ROA: Net income divided by average assets, in percent; profitability.; NETINC: Net income in thousands of dollars; earnings level.; DEP: Total deposits in thousands of dollars; funding base.; LNLSNET: Net loans and leases in thousands of dollars; lending exposure.; COREDEP: Core deposits in thousands of dollars; funding stability.; BKCLASS: FDIC charter class code; charter and regulator type.; STALP: Two-letter state of the institution headquarters; geography.; AGE_MONTHS: Age in months at first_report_date, derived from ESTYMD; replaces the raw establishment date as the concrete feature."
+    ],
+    "title": "FDIC De Novo Bank Failure 10Y"
+  },
+  "publication_commits": {
+    "github": "c04bf051f82502c05401f7946455939446100fbc",
+    "huggingface": "686eee52f5da1690aab0ed2bfb405f1334811423"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "811632295230a5150304a3edd0a42572fc2b5b53f57a9f22938cd662d6a5976e",
+  "release_date": "2026-12-04",
+  "release_schema": "factory-1",
+  "release_tag": "v-d76d516eaf95888d",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "Federal Deposit Insurance Corporation (FDIC)",
+    "url": "https://api.fdic.gov/banks/docs/"
+  },
+  "splits": {
+    "eval": {
+      "rows": 576
+    },
+    "holdout": {
+      "rows": 561
+    },
+    "train": {
+      "rows": 1189
+    }
+  },
+  "summary": "Will a newly chartered FDIC-insured bank fail within ten years of its first year-end Call Report?",
+  "task_type": "binary-classification",
+  "title": "FDIC De Novo Bank Failure 10Y",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y",
+    "github_release": "https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/tag/v-d76d516eaf95888d",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-fdic-de-novo-bank-failure-10y",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-fdic-de-novo-bank-failure-10y/tree/v-d76d516eaf95888d",
+    "version": "https://earino.github.io/factory-fdic-de-novo-bank-failure-10y/versions/v-d76d516eaf95888d/",
+    "website": "https://earino.github.io/factory-fdic-de-novo-bank-failure-10y/"
+  }
+}

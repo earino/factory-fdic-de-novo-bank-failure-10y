@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-d76d516eaf95888d**
+
+[Dataset website](https://earino.github.io/factory-fdic-de-novo-bank-failure-10y/versions/v-d76d516eaf95888d/) · [GitHub release](https://github.com/earino/factory-fdic-de-novo-bank-failure-10y/releases/tag/v-d76d516eaf95888d) · [Hugging Face](https://huggingface.co/datasets/earino/factory-fdic-de-novo-bank-failure-10y/tree/v-d76d516eaf95888d) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 5d22b455d77f500ae51f91e206e8a4c60cf59bd0aaa92dfedd0a09a674e0799f
+<!-- /dataset-factory:links -->
+
 # Ten-year failure of newly chartered FDIC-insured banks from first year-end Call Report conditions
 
 Will a newly chartered FDIC-insured bank fail within ten years of its first year-end Call Report?
